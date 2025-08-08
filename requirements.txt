@@ -1,0 +1,47 @@
+# Core Kafka and Stream Processing Dependencies
+# Tested and verified working with Python 3.12 on Windows
+# Last updated: August 8, 2025
+
+# Kafka Client Library
+confluent-kafka==2.3.0
+
+# PyFlink for Stream Processing
+# Note: Version 2.1.0 is compatible with Python 3.12
+# Avoid versions 1.17.x and 1.18.x due to NumPy conflicts
+apache-flink==2.1.0
+
+# Standard Python Libraries (for reference)
+# These are typically included with Python 3.12 but listed for completeness
+json5>=0.9.0
+datetime
+
+# Development and Testing
+# Uncomment if needed for development
+# pytest>=7.0.0
+# black>=22.0.0
+# flake8>=4.0.0
+
+# Documentation
+# Used for README and documentation generation
+# markdown>=3.4.0
+
+# Note on Java Dependencies:
+# - Java 11 or 17 recommended for Kafka connectors
+# - Java 22 has compatibility issues with some Kafka JARs
+# - Ensure JAVA_HOME is properly set
+
+# Installation Notes:
+# 1. Create virtual environment: python -m venv kaf_fl
+# 2. Activate: .\kaf_fl\Scripts\Activate.ps1 (Windows)
+# 3. Install: pip install -r requirements.txt
+# 4. Verify: python -c "from pyflink.table import *; print('Success!')"
+
+# Troubleshooting:
+# If PyFlink installation fails:
+# - Ensure Python 3.12 compatibility
+# - Check NumPy version conflicts
+# - Try: pip install --no-cache-dir apache-flink==2.1.0
+
+# Alternative Lightweight Setup (Kafka only):
+# If PyFlink is not needed, only install:
+# confluent-kafka==2.3.0
